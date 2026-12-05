@@ -13,6 +13,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 const LINE =
   "Seven years I've kept your rice warm, and tonight the burnt crust at my bottom finally speaks: it was never a snack.";
 
+// The gate allows 1-140 UTF-8 characters; refuse to write an invalid line
+// rather than submit something the scorer would reject.
+if ([...LINE].length < 1 || [...LINE].length > 140 || LINE.trim().length === 0) {
+  throw new Error(`Entry line is ${[...LINE].length} characters; the gate needs 1-140.`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", LINE, "utf8");
 console.log(`Wrote ${LINE.length} characters to /output/entry.txt`);
